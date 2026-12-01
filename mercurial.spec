@@ -2,14 +2,14 @@
 
 Summary:   A fast, lightweight distributed source control management system
 Name:      mercurial
-Version:	7.2.4
-Release:	2
+Version:	7.2.5
+Release:	1
 License:   GPLv2+
 Group:     Development/Other
 URL: 	   https://www.selenic.com/mercurial/
 Source0:   http://www.selenic.com/mercurial/release/%{name}-%{version}.tar.gz
 # OpenSSL 4+: require/default TLS 1.3 (no TLS 1.2)
-Patch0:    mercurial-7.2.4-openssl4-tls.patch
+Patch0:    mercurial-7.2.5-openssl4-tls.patch
 # Python 3.15 removed distutils; setup.py still imports it
 Patch1:    mercurial-7.2.4-python315-distutils.patch
 BuildRequires: make

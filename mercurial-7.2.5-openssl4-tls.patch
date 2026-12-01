@@ -1,0 +1,36 @@
+--- mercurial-7.2.5.orig/mercurial/debugcommands.py	2026-11-30 20:42:27.809378400 +0100
++++ mercurial-7.2.5/mercurial/debugcommands.py	2026-12-01 11:15:29.841751906 +0100
+@@ -2080,10 +2080,10 @@
+ 
+     # These are warnings, not errors. So don't increment problem count. This
+     # may change in the future.
+-    if b'tls1.2' not in security:
++    if b'tls1.3' not in security:
+         fm.plain(
+             _(
+-                b'  TLS 1.2 not supported by Python install; '
++                b'  TLS 1.3 not supported by Python install; '
+                 b'network connections lack modern security\n'
+             )
+         )
+--- mercurial-7.2.5.orig/mercurial/sslutil.py	2026-11-30 20:42:27.803073200 +0100
++++ mercurial-7.2.5/mercurial/sslutil.py	2026-12-01 11:15:29.842564165 +0100
+@@ -99,14 +99,10 @@
+                 % b' '.join(sorted(configprotocols)),
+             )
+ 
+-    # We default to TLS 1.2+ because TLS 1.0 has known vulnerabilities (like
+-    # BEAST and POODLE). We allow users to downgrade to TLS 1.0+ via config
+-    # options in case a legacy server is encountered.
+-
+-    # setup.py checks that TLS 1.2 is present, so the following assert should
+-    # not fail.
+-    assert supportedprotocols - {b'tls1.0', b'tls1.1'}
+-    defaultminimumprotocol = b'tls1.2'
++    # OpenSSL 4+ only advertises TLS 1.3. Default the floor to TLS 1.3.
++    # Users can still lower it via hostsecurity.minimumprotocol if needed.
++    assert b'tls1.3' in supportedprotocols
++    defaultminimumprotocol = b'tls1.3'
+ 
+     key = b'minimumprotocol'
+     minimumprotocol = ui.config(b'hostsecurity', key, defaultminimumprotocol)
